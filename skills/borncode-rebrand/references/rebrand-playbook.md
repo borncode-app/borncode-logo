@@ -4,7 +4,7 @@ Read this when you reach steps 4–8 of the workflow. The two reference projects
 
 ## Colour tokens
 
-Brand colours come from the six layers of the logo triangle. Use them by role, not by taste:
+Use the three A1 gradients and semantic roles from https://borncode.app/DESIGN.md:
 
 | Role | Value | Notes |
 |---|---|---|

@@ -8,10 +8,11 @@
 }
 
 :root {
-  /* ===== สีแบรนด์: 6 ชั้นของสามเหลี่ยมในโลโก้ ===== */
+  /* A1 / BornCode: gradient endpoints, apex to base */
   --bc-layer-1: #62A5DF;
   --bc-layer-2: #4F87CE;
-  --bc-layer-3: #4067BA;
+  --bc-layer-3: #314BA3;
+  /* Legacy UI aliases */
   --bc-layer-4: #314BA3;
   --bc-layer-5: #2B3681;
   --bc-layer-6: #24265D;

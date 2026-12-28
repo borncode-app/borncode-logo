@@ -33,10 +33,9 @@ Source of truth in code:
 |---|---|---|
 | `brand-sky` / `--bc-layer-1` | `#62A5DF` | Highlights, gradient start, focus ring. Never body text on white (2.6:1) |
 | `brand-blue` / `--bc-layer-2` | `#4F87CE` | Gradient middle, secondary bars |
-| `brand-royal` / `--bc-layer-3` | `#4067BA` | <e.g. figures, gradient middle> |
-| `brand-cobalt` / `--bc-layer-4` | `#314BA3` | Logo layer 4 |
+| `brand-cobalt` / `--bc-layer-3` | `#314BA3` | A1 base |
 | `brand-navy` | `#2D4799` | Primary accent, eyebrows, links, primary button end (8.5:1 on white) |
-| `brand-indigo` / `--bc-layer-5` | `#2B3681` | Logo layer 5, hover |
+| `brand-indigo` / `--bc-layer-5` | `#2B3681` | Legacy hover |
 | `brand-ink` / `--bc-layer-6` | `#24265D` | Headings and main text |
 
 Card tones: `tone-blue` `#DCEBFB`, `tone-rose` `#FCE4E8`, `tone-mint` `#DDF4E8`, `tone-peach` `#FDE8D6`, each with an ink and a muted text colour (contrast 5.3–7.5 : 1). Whole card, flat, by meaning; no gradients or corner glows.
@@ -97,7 +96,7 @@ One fixed smooth gradient (`--bc-sky-gradient`: dark sky on the left fading to n
 
 ### Logo mark (`BrandMark`)
 
-Inline SVG built from the six layer polygons: vertical fill gradient per layer (opacity 0.72 → 0.95 → 0.85), white 0.75 rim stroke, diagonal sheen, blurred shadow copy underneath. Gradient ids are generated per instance with `useId()` — never hard-code them, or a hidden copy turns every other mark grey. With `animated`, layers drop in base-first (120 ms apart) and the shadow fades in after ~0.75 s.
+Inline A1 SVG from https://borncode.app/DESIGN.md. Three polygons, diagonal gradients, rounded joins and 0.5-unit outlines. Use `useId()` per instance. Animated layers enter base-first, 120 ms apart.
 
 ## 7. Motion
 

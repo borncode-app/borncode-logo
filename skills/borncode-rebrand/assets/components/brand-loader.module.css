@@ -54,8 +54,8 @@
   margin-top: 28px;
   font-family: var(--font-brand), var(--font-noto), sans-serif;
   font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: normal;
   color: var(--color-brand);
 }
 

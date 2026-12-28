@@ -7,7 +7,7 @@ Each item cost time once. Check the relevant one when its symptom shows up.
 | Symptom | Cause | Fix |
 |---|---|---|
 | Logo turns grey on mobile (or anywhere a second copy exists) | SVG `<linearGradient id>` / `<filter id>` shared by two `BrandMark`s; a hidden one (`display:none` sidebar) owns the id | Prefix ids with `useId()` per instance (the bundled `BrandMark` does) |
-| Grey triangle "ghost" for the first 0.7 s of the animated logo | The blurred shadow copy is visible before the layers drop in | Give the shadow group `.brand-shadow` (fades in after ~0.75 s) when `animated` |
+| Grey triangle before the animated mark appears | A legacy shadow copy remains | Use the A1 component with three polygons and no shadow copy |
 | Sticky sidebar stops sticking | `overflow: hidden` on the glass frame | Use `overflow: clip` |
 | A centred block jumps left when it animates | `.rise` overrides the `translateX(-50%)` centring | Own keyframes including the translate |
 | Warm accent comes out cyan | `amber-*` is remapped in the dashboard's Tailwind config | Use `orange-*` / `warning-*` |

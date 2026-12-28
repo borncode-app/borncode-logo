@@ -45,7 +45,7 @@ const BLEED_PX_H = Math.round(((H + BLEED * 2) * PX_H) / H)
 
 // ---- สีแบรนด์ (BornCode DESIGN.md) ----
 const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255)
-const LAYERS = ['#62A5DF', '#4F87CE', '#4067BA', '#314BA3', '#2B3681', '#24265D']
+const LAYERS = ['#62A5DF', '#4F87CE', '#314BA3']
 const BRAND_BLUE = hex('#2D4799')
 const INK = hex('#24265D')
 const MUTED = hex('#566091')   // น้ำเงินผสมเทา — 5.9:1 บนขาว
@@ -61,14 +61,13 @@ const cardTop = CARD.y + CARD.h
 
 /** แผ่นสามเหลี่ยมซ้อนชั้นมุมซ้ายบน — เลียนโลโก้: ยาวที่สุดอยู่บน สั้นลงทีละชั้น */
 function slabs() {
-  const widths = [214, 184, 154, 124, 94, 66]
+  const widths = [214, 140, 66]
   const h = 10.5, gap = 3.6, skew = 9
   const x0 = CARD.x
   const yTop = H - (cardTop - 30) // svg y ของแผ่นแรก
   return widths
     .map((w, i) => {
       const y = yTop + i * (h + gap)
-      const c = LAYERS[i]
       const pts = `${x0},${y} ${x0 + w},${y} ${x0 + w - skew},${y + h} ${x0},${y + h}`
       return `
     <g>
@@ -119,7 +118,7 @@ function artworkSvg() {
       <stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#9cc8ef"/><stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
     <linearGradient id="sealRing" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fc3ee"/><stop offset="0.55" stop-color="#4067BA"/><stop offset="1" stop-color="#24265D"/>
+      <stop offset="0" stop-color="#97C4EA"/><stop offset="0.55" stop-color="#4F87CE"/><stop offset="1" stop-color="#314BA3"/>
     </linearGradient>
     <radialGradient id="sealFace" cx="0.35" cy="0.3" r="0.9">
       <stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#f1f6fd"/><stop offset="1" stop-color="#dbe8f8"/>
@@ -242,7 +241,7 @@ page.drawImage(logoH, { x: W / 2 - logoW / 2, y: 512, width: logoW, height: LOGO
 drawCentered('ใบประกาศนียบัตร', { y: 456, size: 42, color: INK, bold: 0.35 })
 drawTracked('CERTIFICATE OF COMPLETION', { cx: W / 2, y: 432, size: 11, color: BRAND_BLUE, tracking: 4.4 })
 
-// ตัวแบ่งแผ่นซ้อนชั้น 6 ชิ้น (สีไล่จากยอดสว่างลงฐานเข้ม ตามโลโก้)
+// ตัวแบ่งสามชั้นตามสี A1
 {
   const sw = 17, sh = 4.2, gap = 3.2, skew = 3
   const total = LAYERS.length * sw + (LAYERS.length - 1) * gap

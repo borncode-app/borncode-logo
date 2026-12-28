@@ -6,7 +6,7 @@ Use this only when the project has a generated template (A4 landscape certificat
 
 Two layers, because the look needs blur and gradients but text must stay sharp:
 
-1. **Background artwork:** an SVG (in point units, `viewBox="0 0 841.89 595.28"`) rasterised by `sharp` to exactly 3501×2478 px (300 DPI) JPEG q93 4:4:4 and embedded full-page. It holds the page gradient, blurred colour blobs (`feGaussianBlur`), the white glass card with shadow, rim and hairline frame, the six-layer slab motif, and the seal ring.
+1. **Background artwork:** an SVG (in point units, `viewBox="0 0 841.89 595.28"`) rasterised by `sharp` to exactly 3501×2478 px (300 DPI) JPEG q93 4:4:4 and embedded full-page. It holds the page gradient, the white glass card with shadow, rim and hairline frame, the three-layer A1 motif, and the seal ring.
 2. **Vector overlay (pdf-lib):** logo PNG, all text, the dotted name line, signature lines and field lines. Thai + Latin runs are split and drawn with their own fonts (the Thai font has no Latin glyphs). The Thai font has one weight, so "bold" is three draws offset ±0.15–0.35 pt.
 
 Fonts: Noto Sans Thai (Thai), Outfit Regular/SemiBold (Latin) — the files in `assets/fonts` of the project. Logo: `assets/brand/borncode-horizontal.png` and `borncode-mark.png`.
@@ -26,9 +26,9 @@ Fonts: Noto Sans Thai (Thai), Outfit Regular/SemiBold (Latin) — the files in `
 - Page gradient `#e4eefb → #e8eff9 → #eff4fb`; blobs: sky/royal bottom-left (r≈250), blue (`#6FA3E0 → #2D4799`) top-right, sky top-right edge, pale sky top-left. Blue and white only: no violet.
 - Glass card inset 30 pt, radius 22, fill `#fcfcfc`, shadow = same shape in `#24265D` at 30 % blurred ~14 pt offset 9 pt down; rim gradient white→`#9cc8ef`→white 2.2 px; inner white hairline; inner frame 12 pt in at `#2D4799` 20 %.
 - Edge tint: blobs clipped to the card and revealed only near the edge via an SVG mask (black rounded rect, blurred, inset ~84 pt on left/top/right but only ~26 pt at the bottom).
-- Slab stack top-left: six parallelograms, widths 214→66, height 10.5, gap 3.6, skew 9, layer colours 1→6, white rim and a top-half gloss.
+- Slab stack top-left: three parallelograms, widths 214, 140, 66, height 10.5, gap 3.6, skew 9, layer colours 1→3, white rim and a top-half gloss.
 - Seal bottom-right: ring gradient sky→royal→ink, white-glass face, dotted inner ring, highlight arc; logo mark placed as a PNG on top.
-- Header: horizontal logo (34 pt tall) → title 42 pt faux-bold ink → tracked English subtitle (Outfit SemiBold 11 pt, tracking 4.4) → six-slab divider → "presented to" lines → name zone → course lines → centre column fields (certificate no. / date, left blank because the app does not fill them) → two signature blocks with Thai and English role → footnote.
+- Header: horizontal logo (34 pt tall) → title 42 pt faux-bold ink → tracked English subtitle (Outfit SemiBold 11 pt, tracking 4.4) → three-slab divider → "presented to" lines → name zone → course lines → centre column fields (certificate no. / date, left blank because the app does not fill them) → two signature blocks with Thai and English role → footnote.
 - Fix copy errors you meet (the original had "หลักสูรร"), and don't print a placeholder label where the app overlays text (the old "ชื่อ - นามสกุล" collided with the name; move captions below the line).
 
 ## Re-measuring the tests
